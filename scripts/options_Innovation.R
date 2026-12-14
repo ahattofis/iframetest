@@ -92,8 +92,22 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "%"),
-    el = list(title = "%")
+    en = list(title = "%",
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 10,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent"),
+    el = list(title = "%",
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 10,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent")
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends

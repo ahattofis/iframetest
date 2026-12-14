@@ -110,8 +110,22 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ), 
   yaxis = list(
-    en = list(title = "Full time equivalent"),
-    el = list(title = "Ισοδύναμο πλήρους\nαπασχόλησης")
+    en = list(title = "Full time equivalent", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 500,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent"),
+    el = list(title = "Ισοδύναμο πλήρους\nαπασχόλησης", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 500,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent")
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends
@@ -155,10 +169,10 @@ options_fig <- list(
     ,
     list(
       en=list(
-        yaxis_h = "Engineering and technology",  # y-axis header
+        yaxis_h = "Engineering and Technology",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "Engineering and technology",   # hover header (y-axis)
-        name = "Engineering and technology"
+        hover_h = "Engineering and Technology",   # hover header (y-axis)
+        name = "Engineering and Technology"
       ),
       el=list(
         yaxis_h = "Επιστήμες Μηχανικού",  # y-axis header
@@ -190,10 +204,10 @@ options_fig <- list(
         name = "Medical Sciences"
       ),
       el=list(
-        yaxis_h = "Ιατρικές επιστήμες",  # y-axis header
+        yaxis_h = "Ιατρικές Επιστήμες",  # y-axis header
         buttn_h = "",   # button header
-        hover_h = "Ιατρικές επιστήμες",   # hover header (y-axis)
-        name= "Ιατρικές επιστήμες"
+        hover_h = "Ιατρικές Επιστήμες",   # hover header (y-axis)
+        name= "Ιατρικές Επιστήμες"
       ),
       hover_f = "{y:.0f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
@@ -219,10 +233,10 @@ options_fig <- list(
         name = "Agricultural Sciences"
       ),
       el=list(
-        yaxis_h = "Αγροτικές επιστήμες",  # y-axis header
+        yaxis_h = "Αγροτικές Επιστήμες",  # y-axis header
         buttn_h = "" ,   # button header
-        hover_h = "Αγροτικές επιστήμες",   # hover header (y-axis)
-        name = "Αγροτικές επιστήμες"
+        hover_h = "Αγροτικές Επιστήμες",   # hover header (y-axis)
+        name = "Αγροτικές Επιστήμες"
       ),
       hover_f = "{y:.0f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
@@ -248,10 +262,10 @@ options_fig <- list(
         name = "Social Sciences"
       ),
       el=list(
-        yaxis_h = "Κοινωνικές επιστήμες",  # y-axis header
+        yaxis_h = "Κοινωνικές Επιστήμες",  # y-axis header
         buttn_h = "" ,   # button header
-        hover_h = "Κοινωνικές επιστήμες",   # hover header (y-axis)
-        name = "Κοινωνικές επιστήμες"
+        hover_h = "Κοινωνικές Επιστήμες",   # hover header (y-axis)
+        name = "Κοινωνικές Επιστήμες"
       ),
       hover_f = "{y:.0f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
@@ -277,10 +291,10 @@ options_fig <- list(
         name = "Humanities"
       ),
       el=list(
-        yaxis_h = "Ανθρωπιστικές επιστήμες",  # y-axis header
+        yaxis_h = "Ανθρωπιστικές Επιστήμες",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "Ανθρωπιστικές επιστήμες",   # hover header (y-axis)
-        name = "Ανθρωπιστικές επιστήμες"
+        hover_h = "Ανθρωπιστικές Επιστήμες",   # hover header (y-axis)
+        name = "Ανθρωπιστικές Επιστήμες"
       ),
       hover_f = "{y:.0f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...

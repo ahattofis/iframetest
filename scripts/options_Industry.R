@@ -95,8 +95,28 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "%"),
-    el = list(title = "%")
+    en = list(
+      title = "",
+      tickformat = ",.0f",
+      range = c(-10, 13),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "",
+      tickformat = ",.0f",
+      range = c(-10, 13),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends
@@ -122,14 +142,14 @@ options_fig <- list(
       en=list(
         yaxis_h = "% change",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "% change"   # hover header (y-axis)
+        hover_h = "% annual change"   # hover header (y-axis)
       ),
       el=list(
         yaxis_h = "% μεταβολή",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "% μεταβολή"   # hover header (y-axis)
+        hover_h = "% ετήσια μεταβολή"   # hover header (y-axis)
       ),
-      hover_f = "{y:.0f}",    # y-values display format
+      hover_f = "{y:.1f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
       
       # --- BAR GRAPH options

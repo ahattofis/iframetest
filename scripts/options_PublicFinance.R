@@ -88,24 +88,50 @@ options_fig <- list(
   ),
   xaxis = list(
     xaxis_h = "",      # x-axis header
-    xaxis_la = 0,         # x-axis angle of labels
+    xaxis_la = -30,         # x-axis angle of labels
     xaxis_rs_v = FALSE,      # should a rangslider appear on the x-axis?
     xaxis_rs_t = "date",    # type of rangeslider
     xaxis_rs_c = "white",   # background color of rangeslider
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "%"),
-    el = list(title = "%")
+    en = list(
+      title = "%",
+      range = c(-16, 20),
+      tickmode = "linear",
+      tick0 = -16,
+      dtick = 4
+    ),
+    el = list(
+      title = "%",
+      range = c(-16, 20),
+      tickmode = "linear",
+      tick0 = -16,
+      dtick = 4
+    )
   ),
     # Secondary y-axis
-  yaxis2 = list( 
-    en = list(title = "€ mn", tickformat = ",.0f"),
-    el = list(title = "€ εκ.", tickformat = ",.0f")      # full numbers with thousands separator
+  yaxis2 = list(
+    en = list(
+      title = "€ mn",
+      tickformat = ",.0f",
+      range = c(0, 18000),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 2000
+    ),
+    el = list(
+      title = "€ εκ.",
+      tickformat = ",.0f",
+      range = c(0, 18000),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 2000
+    )
   ),
   use_annotations = TRUE,
   annotations = list(         # primary y-axis
-    x = -0.008,
+    x = -0.015,
     y = 1.05,
     xref = "paper",
     yref = "paper",
@@ -123,8 +149,8 @@ options_fig <- list(
     yanchor = "top"
   ),
   subtitle_annotation = list(
-    x = 0.5,
-    y = 1.03,
+    x = 1.0,
+    y = -0.1,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -140,10 +166,10 @@ options_fig <- list(
         name = "Total Revenue"
       ),
       el=list(
-        yaxis_h = "Σύνολο Εισόδων",  # y-axis header
+        yaxis_h = "Σύνολο Εσόδων",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "Σύνολο Εισόδων",   # hover header (y-axis)
-        name = "Σύνολο Εισόδων"
+        hover_h = "Σύνολο Εσόδων",   # hover header (y-axis)
+        name = "Σύνολο Εσόδων"
       ),
       hover_f = "{y:,.0f}",    # y-values display format
       type = 'scatter',       # line graph, bar chart, etc...

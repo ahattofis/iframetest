@@ -110,8 +110,22 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ), 
   yaxis = list(
-    en = list(title = "Tonnes", tickformat = ",.0f"),
-    el = list(title = "Τόνοι", tickformat = ",.0f")    # full numbers with thousands separator
+    en = list(title = "Tonnes", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 20000,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent"),
+    el = list(title = "Τόνοι", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 20000,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent")   
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends

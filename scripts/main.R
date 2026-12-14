@@ -28,7 +28,7 @@ dir.create( graph_dir <- here::here("docs/"), recursive=TRUE, showWarnings=FALSE
 dir.create( logs_dir <- here::here("logs/"), recursive=TRUE, showWarnings=FALSE)
 csv_changes <- paste0(logs_dir,"/DT_Hashes.csv")
 
-# subthemes <- c("Tourism_Annual_Numbers", "Tourism_Annual_Change")
+# subthemes <- c("UseOfInternet")
 subthemes <- c("Agriculture", "BusinessRegister", "Construction",
                 "eCommerce", "Education", "Energy",
                 "Environment", "ExternalTrade", "Health",
@@ -36,7 +36,7 @@ subthemes <- c("Agriculture", "BusinessRegister", "Construction",
                 "LabourCost", "LabourForce", "LifeExpectancy",
                 "NationalAccounts", "Population", "PublicFinance",
                 "RandD", "Services", "SocialIndicators",
-                "Tourism_Annual_Numbers", "Tourism_Annual_Change", 
+                "Tourism_Annual_Numbers", "Tourism_Annual_Change",
                 "Trade", "UseOfInternet"
               )
 langs <- c("en", "el")

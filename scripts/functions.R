@@ -8,7 +8,7 @@ cystat_date <- function (dtname, datecol) {
   dtinner[, dateinner := as.character(eval(parse(text=datecol)))]
   
   # Remove "r" from revisited datasets
-  dtinner[, dateinner := gsub("\\s*\\(r\\)", "", dateinner)]
+  dtinner[, dateinner := gsub("(\\s*\\(r\\)|\\s+r)\\s*$", "", dateinner)]
   
   date_nchar <- dtinner[!is.na(dateinner), nchar(dateinner)][1]
   if(date_nchar==4){ # Annual data (e.g. "2021")
@@ -273,7 +273,6 @@ cystat_plotly <- function(data_dt="dt", lang, xcol, ycols, options_fig){
                   #   c(initial_start, initial_end)
                   #   }else{NULL},
                   expand = c(0.01, 0.01),
-                  fixedrange = FALSE,
                   tickangle = options_fig$xaxis$xaxis_la,
                   tickformat = options_fig$xaxis$tickformat,
                   showspikes = TRUE,
@@ -292,25 +291,40 @@ cystat_plotly <- function(data_dt="dt", lang, xcol, ycols, options_fig){
                 ), # --END-- xaxis
 
                 yaxis = list(
-                  title = if(! options_fig$use_annotations){
+                  title = if(!options_fig$use_annotations){
                     list(text = options_fig$yaxis[[lang]]$title,
-                         standoff = options_fig$gen$standoff
-                         )
-                    }else{NULL},
+                         standoff = options_fig$gen$standoff)
+                  } else { NULL },
                   fixedrange = FALSE,
-                  autorange = TRUE,                  
+                  autorange = is.null(options_fig$yaxis[[lang]]$range),
+                  range = options_fig$yaxis[[lang]]$range,
+                  tickmode = options_fig$yaxis[[lang]]$tickmode,
+                  tick0 = options_fig$yaxis[[lang]]$tick0,
+                  dtick = options_fig$yaxis[[lang]]$dtick,
+                  zeroline = options_fig$yaxis[[lang]]$zeroline,
+                  ticks = options_fig$yaxis[[lang]]$ticks,
+                  ticklen = options_fig$yaxis[[lang]]$ticklen,
+                  tickcolor = options_fig$yaxis[[lang]]$tickcolor,
                   tickformat = options_fig$yaxis[[lang]]$tickformat,
                   hoverformat = options_fig$hover$hover_yf[[lang]]
                 ), # --END-- yaxis
 
-                yaxis2 = if (!is.null(options_fig$yaxis2)){list(
+                yaxis2 = if (!is.null(options_fig$yaxis2)){
+                  list(
                     title = if(!options_fig$use_annotations){
                       list(text = options_fig$yaxis2[[lang]]$title,
-                           standoff = options_fig$gen$standoff
-                          )
-                    } else { NULL },                    
+                           standoff = options_fig$gen$standoff)
+                    } else { NULL },
                     fixedrange = FALSE,
-                    autorange = TRUE,
+                    autorange = is.null(options_fig$yaxis2[[lang]]$range),
+                    range = options_fig$yaxis2[[lang]]$range,
+                    tickmode = options_fig$yaxis2[[lang]]$tickmode,
+                    tick0 = options_fig$yaxis2[[lang]]$tick0,
+                    dtick = options_fig$yaxis2[[lang]]$dtick,
+                    zeroline = options_fig$yaxis2[[lang]]$zeroline,
+                    ticks = options_fig$yaxis2[[lang]]$ticks,
+                    ticklen = options_fig$yaxis2[[lang]]$ticklen,
+                    tickcolor = options_fig$yaxis2[[lang]]$tickcolor,
                     tickformat = options_fig$yaxis2[[lang]]$tickformat,
                     overlaying = "y",
                     side = "right",

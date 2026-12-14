@@ -39,8 +39,8 @@ options_pxf <- list(
 # ######## FIGURE OPTIONS
 options_fig <- list(
   title = list(
-    en="Arrivals of Tourists and Revenue (% change - previous year)",
-    el="Αφίξεις Τουριστών και Έσοδα (% μεταβολή - προηγούμενο έτος)"
+    en="Arrivals of Tourists and Revenue",
+    el="Αφίξεις Τουριστών και Έσοδα"
   ),
   gen=list(    
     margin_b = list(l = 100, r = 100, b = 50, t = 50), # figure margin from border
@@ -92,8 +92,22 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ), 
   yaxis = list(
-    en = list(title = " ", tickformat = ",.0f"),
-    el = list(title = " ", tickformat = ",.0f")    # full numbers with thousands separator
+    en = list(title = " ", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 100,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent"),
+    el = list(title = " ", 
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 100,
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent")
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends
@@ -108,18 +122,18 @@ options_fig <- list(
   trace = list(
     list(
       en=list(
-        yaxis_h = "Arrivals of tourists (% change - previous year)",  # y-axis header
+        yaxis_h = "Arrivals of tourists  (% annual change)",  # y-axis header
         buttn_h = "" ,    # button header
-        hover_h = "Arrivals of tourists (% annual change)",   # hover header (y-axis)
-        name = "Arrivals of tourists (% change)"
+        hover_h = "Arrivals of tourists  (% annual change)",   # hover header (y-axis)
+        name = "Arrivals of tourists  (% annual change)"
       ),
       el=list(
-        yaxis_h = "Αφίξεις τουριστών (% μεταβολή - προηγούμενο έτος)",  # y-axis header
+        yaxis_h = "Αφίξεις τουριστών  (% ετήσια μεταβολή)",  # y-axis header
         buttn_h = "" ,    # button header
         hover_h = "Αφίξεις τουριστών (% ετήσια μεταβολή)",   # hover header (y-axis)
-        name = "Αφίξεις τουριστών (% μεταβολή)"
+        name = "Αφίξεις τουριστών  (% ετήσια μεταβολή)"
       ),
-      hover_f = "{y:,.0f}",    # y-values display format
+      hover_f = "{y:,.1f}",    # y-values display format
       type = 'scatter',       # line graph, bar chart, etc...
       
       # --- LINE GRAPH options  - in case of a line chart
@@ -133,18 +147,18 @@ options_fig <- list(
     ),
     list(
       en=list(
-        yaxis_h = "Revenue (% change - previous year)",  # y-axis header
+        yaxis_h = "Revenue  (% annual change)",  # y-axis header
         buttn_h = "" ,    # button header
         hover_h = "Revenue (% annual change)",   # hover header (y-axis)
-        name = "Revenue (% change)"
+        name = "Revenue  (% annual change)"
       ),
       el=list(
-        yaxis_h = "Έσοδα (% μεταβολή - προηγούμενο έτος)",  # y-axis header
+        yaxis_h = "Έσοδα  (% ετήσια μεταβολή)",  # y-axis header
         buttn_h = "" ,    # button header
         hover_h = "Έσοδα (% ετήσια μεταβολή)",   # hover header (y-axis)
-        name = "Έσοδα (% μεταβολή)"
+        name = "Έσοδα  (% ετήσια μεταβολή)"
       ),
-      hover_f = "{y:,.0f}",    # y-values display format
+      hover_f = "{y:,.1f}",    # y-values display format
       type = 'scatter',       # line graph, bar chart, etc...
       
       # --- LINE GRAPH options  - in case of a line chart

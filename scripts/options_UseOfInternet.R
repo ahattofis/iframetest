@@ -98,8 +98,26 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "", tickformat = "%Y"),
-    el = list(title = "", tickformat = "%Y"),
+    en = list(
+      title = "",
+      type = "date",
+      tickformat = "%Y",
+      autorange = "reversed",
+      dtick = "M24",
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "",
+      type = "date",
+      tickformat = "%Y",
+      autorange = "reversed",
+      dtick = "M24",
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
     type = "date",
     autorange = "reversed"
   ),
@@ -128,7 +146,7 @@ options_fig <- list(
         yaxis_h = "Males",  # y-axis header
         buttn_h = "" ,    # button header
         hover_h = "Males",   # hover header (y-axis)
-        name = "Άντρες"
+        name = "Males"
       ),
       el=list(
         yaxis_h = "Άντρες",  # y-axis header

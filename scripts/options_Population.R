@@ -105,8 +105,24 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),  
   yaxis = list(
-    en = list(title = ""),
-    el = list(title = "")
+    en = list(title = "",
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 200,
+              range = c(0, 1200),
+              ticks = "outside",
+              ticklen = 8,
+              tickcolor = "transparent"),
+    el = list(title = "",
+              tickformat = ",.0f",
+              tickmode = "linear",
+              tick0 = 0,
+              dtick = 200,
+              ticks = "outside",
+              ticklen = 8,
+              range = c(0, 1200),
+              tickcolor = "transparent")
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends
@@ -119,8 +135,8 @@ options_fig <- list(
     yanchor = "middle"
   ),
   subtitle_annotation = list(
-    x = 0.5,
-    y = 1.04,
+    x = 0.9,
+    y = -0.185,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -145,7 +161,7 @@ options_fig <- list(
       # --- LINE GRAPH options  - in case of a line chart
       mode = 'lines', # line mode
       line_t  = 'solid',      # line type
-      line_c  = '#F28500',  # line color
+      line_c  = '#FFAD2D',  # line color
       line_s  = 2            # line size
     )
     

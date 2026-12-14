@@ -4,7 +4,7 @@ options_api <- list(
     subtheme = "LabourForce",
     db = "https://cystatdb.cystat.gov.cy:443/api/v1/en/8.CYSTAT-DB/",
     pxf = "Labour Market/Labour Force Survey/0110011E.px",
-    user_link ="https://cystatdb.cystat.gov.cy:443/sq/088ecbd4-5128-4bf4-9f3e-977406ed9511"
+    user_link ="https://cystatdb.cystat.gov.cy:443/sq/088ecbd4-5128-4bf4-9f3e-977406ed9511 if i"
   ),
   el=list(
     subtheme = "LabourForce",
@@ -27,15 +27,20 @@ options_pxf <- list(
     ),
     col_trnsp_renamefrom = NULL,
     col_trnsp_renameto = NULL,
-    col_filter_str = 
-      " dt <- dt[
-      SEX == 'Total' &
+    col_filter_str = "
+      dt <- dt[
+        SEX == 'Total' &
         (
-      (INDICATOR == 'Unemployment - 15+' & MEASURE == 'Percentage') |
-      (INDICATOR == 'Labour Force - 15+' & MEASURE == 'Number') |
-      (INDICATOR == 'Employment - 15+' & MEASURE == 'Number')
+          (INDICATOR == 'Unemployment - 15+' & MEASURE == 'Percentage') |
+          (INDICATOR == 'Labour Force - 15+' & MEASURE == 'Number') |
+          (INDICATOR == 'Employment - 15+' & MEASURE == 'Number')
         )
-     ]"
+      ]
+      vcol <- setdiff(names(dt), c('YEAR', 'SEX', 'INDICATOR', 'MEASURE'))
+      if (length(vcol) == 1) {
+        dt[MEASURE == 'Number', (vcol) := suppressWarnings(as.numeric(get(vcol))) / 1000]
+      }
+    "
   ),
   el=list(
     col_value = "Έρευνα Εργατικού Δυναμικού - Κυριότερα Αποτελέσματα κατά Φύλο, Ετήσια",
@@ -49,17 +54,22 @@ options_pxf <- list(
       ),
     col_trnsp_renamefrom = NULL,
     col_trnsp_renameto = NULL,
-    col_filter_str = 
-      " dt <- dt[
-       ΦΥΛΟ == 'Σύνολο' &
+    col_filter_str = "
+      dt <- dt[
+        ΦΥΛΟ == 'Σύνολο' &
         (
-        (ΔΕΙΚΤΗΣ == 'Ανεργία - 15+' & ΜΕΤΡΟ == 'Ποσοστό') |
-        (ΔΕΙΚΤΗΣ == 'Εργατικό δυναμικό - 15+' & ΜΕΤΡΟ == 'Αριθμός') |
-        (ΔΕΙΚΤΗΣ == 'Απασχόληση - 15+' & ΜΕΤΡΟ == 'Αριθμός')
-      )
-    ]"  
+          (ΔΕΙΚΤΗΣ == 'Ανεργία - 15+' & ΜΕΤΡΟ == 'Ποσοστό') |
+          (ΔΕΙΚΤΗΣ == 'Εργατικό δυναμικό - 15+' & ΜΕΤΡΟ == 'Αριθμός') |
+          (ΔΕΙΚΤΗΣ == 'Απασχόληση - 15+' & ΜΕΤΡΟ == 'Αριθμός')
+        )
+      ]
+      vcol <- setdiff(names(dt), c('ΕΤΟΣ', 'ΦΥΛΟ', 'ΔΕΙΚΤΗΣ', 'ΜΕΤΡΟ'))
+      if (length(vcol) == 1) {
+        dt[ΜΕΤΡΟ == 'Αριθμός', (vcol) := suppressWarnings(as.numeric(get(vcol))) / 1000]
+      }
+    "
   )
-) 
+)
 
 # ######## FIGURE OPTIONS
 options_fig <- list(
@@ -116,18 +126,61 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "000's persons", tickformat = ",.0f"),
-    el = list(title = "000'ς άτομα", tickformat = ",.0f")      # full numbers with thousands separator
+    en = list(
+      title = "000's persons",
+      tickformat = ",.0f",
+      range = c(0, 500),     # use c(0, 600) if values approach/exceed 500
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 100,
+      zeroline = FALSE,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "000'ς άτομα",
+      tickformat = ",.0f",
+      range = c(0, 500),     # use c(0, 600) if values approach/exceed 500
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 100,
+      zeroline = FALSE,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
-  # Secondary y-axis
-  yaxis2 = list( 
-    en = list(title = "%"),
-    el = list(title = "%")     
+  yaxis2 = list(
+    en = list(
+      title = "%",
+      tickformat = ".0f",
+      range = c(0, 20),      # adjust upper bound if unemployment exceeds 20%
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      zeroline = FALSE,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "%",
+      tickformat = ".0f",
+      range = c(0, 20),      # adjust upper bound if unemployment exceeds 20%
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      zeroline = FALSE,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
   use_annotations = TRUE,
   annotations = list(         # primary y-axis
     x = -0.03,
-    y = 1.02,
+    y = 1.05,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -135,8 +188,8 @@ options_fig <- list(
     yanchor = "top"
   ),
   annotations2 = list(        # secondary y-axis
-    x = 1.01, 
-    y = 1.03,
+    x = 1.02, 
+    y = 1.05,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -209,7 +262,7 @@ options_fig <- list(
         hover_h = "Ανεργία (%)",
         name = "Ανεργία (%)"
       ),
-      hover_f = "{y:.0f}",    # y-values display format
+      hover_f = "{y:.1f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
       
       # --- BAR GRAPH options

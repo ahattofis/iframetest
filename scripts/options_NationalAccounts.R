@@ -71,8 +71,8 @@ options_fig <- list(
     hover_b = "black",  # hover border color
     hover_bg = "white",     # hover background color # Set to NULL to have separate background colors for each graph line/bar shown (if hover_t = "x")
     hover_xf = list(
-      en="Year: %Y",
-      el="Έτος: %Y"
+      en = "Year: %Y",
+      el = "Έτος: %Y"
     )      # hover format of x-axis data
   ),
   spikeline = list(
@@ -103,18 +103,56 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),
   yaxis = list(
-    en = list(title = "%"),
-    el = list(title = "%")
+    en = list(
+      title = "%",
+      range = c(-7, 17),
+      tickmode = "linear",
+      tick0 = -7,
+      dtick = 3,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "%",
+      range = c(-7, 17),
+      tickmode = "linear",
+      tick0 = -7,
+      dtick = 3,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
   # secondary y-axis
-  yaxis2 = list( 
-    en = list(title = "€ mn", tickformat = ",.0f"),
-    el = list(title = "€ εκ.", tickformat = ",.0f")      # full numbers with thousands separator
+  yaxis2 = list(
+    en = list(
+      title = "€ mn",
+      tickformat = ",.0f",
+      rangemode = "tozero",
+      zeroline = FALSE,
+      tickmode = "linear",
+      tick0 = 0,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "€ εκ.",
+      tickformat = ",.0f",
+      rangemode = "tozero",
+      zeroline = FALSE,
+      tickmode = "linear",
+      tick0 = 0,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
   use_annotations = TRUE,
   annotations = list(         # primary y-axis
-    x = -0.01,
-    y = 1.05,
+    x = -0.02,
+    y = 1.06,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -131,8 +169,8 @@ options_fig <- list(
     yanchor = "top"
   ),
   subtitle_annotation = list(
-    x = 0.5,
-    y = 1.02,
+    x = 1.0,
+    y = -0.1,
     xref = "paper",
     yref = "paper",
     showarrow = FALSE,
@@ -179,7 +217,7 @@ options_fig <- list(
         hover_h = "Ετήσια Μεταβολή σε Πραγματικούς Όρους (%)",   # hover header (y-axis)
         name = "Ετήσια Μεταβολή σε Πραγματικούς Όρους (%)"
       ),
-      hover_f = "{y:.0f}",    # y-values display format
+      hover_f = "{y:.1f}",    # y-values display format
       type = 'bar',       # line graph, bar chart, etc...
       
       # --- BAR GRAPH options

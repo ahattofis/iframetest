@@ -29,7 +29,7 @@ options_pxf <- list(
     col_value = "Πωλήσεις Μέσω Ιστότοπου ή Εφαρμογών, Ετήσια",
     col_date  = "ΕΤΟΣ",    # in format 2021    
     col_trnsp = list("ΔΕΙΚΤΗΣ"),  # if NULL, no transposition
-    col_trnsp_colnames = list(c("Επιχειρήσεις με πωλήσεις μέσω ιστότοπου ή εφαρμογών, (εξαιρούνται τα δακτυλογραφημένα e-mails)")),
+    col_trnsp_colnames = list(c("Επιχειρήσεις με πωλήσεις μέσω ιστότοπου ή εφαρμογών (εξαιρούνται τα δακτυλογραφημένα e-mails)")),
     col_trnsp_renamefrom = NULL,
     col_trnsp_renameto = NULL,
     col_filter_str = "dt <- dt[`ΜΕΤΡΟ` == '% του συνόλου των επιχειρήσεων'][, `ΜΕΤΡΟ` := NULL]" 
@@ -100,8 +100,28 @@ options_fig <- list(
     xaxis_rs_s = 0.03       # thicness of rangeslider
   ),  
   yaxis = list(
-    en = list(title = "%"),
-    el = list(title = "%")
+    en = list(
+      title = "",
+      tickformat = ",.0f",
+      range = c(0, 25),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    ),
+    el = list(
+      title = "",
+      tickformat = ",.0f",
+      range = c(0, 25),
+      tickmode = "linear",
+      tick0 = 0,
+      dtick = 5,
+      ticks = "outside",
+      ticklen = 8,
+      tickcolor = "transparent"
+    )
   ),
   use_annotations = TRUE,
   annotations = list( # for y-axis label to appear at the top, where the axis arrow ends
